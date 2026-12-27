@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>카운터</title>
   <style>
-    /* 화면 전체를 채우고 요소를 정중앙에 배치 */
     body {
       margin: 0;
       height: 100vh;
@@ -17,16 +16,24 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* 중앙 숫자 스타일 */
+    /* 중앙 숫자 */
     #count {
       font-size: 96px;
       font-weight: 700;
       color: #222222;
       margin-bottom: 24px;
-      user-select: none; /* 연속 클릭 시 숫자가 드래그되는 현상 방지 */
+      user-select: none;
     }
 
-    /* 아래 회색 버튼 스타일 */
+    /* 버튼과 조절 바를 나란히 배치하는 영역 */
+    .controls {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 회색 +N 버튼 */
     #increment-btn {
       padding: 14px 36px;
       font-size: 18px;
@@ -36,6 +43,7 @@
       border: none;
       border-radius: 10px;
       cursor: pointer;
+      min-width: 110px;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
@@ -47,23 +55,58 @@
       background-color: #c0c0c0;
       transform: scale(0.97);
     }
-  </style>
-</head>
-<body>
 
-  <div id="count">0</div>
-  <button id="increment-btn">+1</button>
+    /* 평소에는 점으로 보이는 조절 바 영역 (버튼 오른쪽 바깥에 배치) */
+    .step-control {
+      position: absolute;
+      left: calc(100% + 16px);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background-color: transparent;
+      transition: height 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
 
-  <script>
-    let count = 0;
-    const countDisplay = document.getElementById('count');
-    const button = document.getElementById('increment-btn');
+    /* 평소 보이는 작은 점 */
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #b0b0b0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
 
-    button.addEventListener('click', () => {
-      count += 1;
-      countDisplay.textContent = count;
-    });
-  </script>
+    /* 펼쳐졌을 때 나타나는 상하 슬라이더 래퍼 */
+    .slider-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
 
-</body>
-</html>
+    .slider-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #666666;
+      user-select: none;
+    }
+
+    /* 수직(상하) range 슬라이더 */
+    #step-slider {
+      width: 100px; /* 세로로 회전했을 때의 높이 */
+      height: 4px;
+      margin: 0;
+      transform: rotate(-90deg);
+      transform-origin: center;
+      cursor: pointer;
+      accent
